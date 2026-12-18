@@ -9,7 +9,7 @@
 <section id="agendar"><div class="kicker">Agendamento inteligente</div><h2>Sua avaliação, do seu jeito</h2><div class="panel">
 <label>Procedimento</label><select id="proc"></select>
 <div class="row"><div><label>Cidade</label><div class="chips" id="cidade"></div></div><div><label>Com quem</label><div class="chips" id="prof"></div></div></div>
-<div class="row"><div><label>Data preferida</label><input type="date" id="data"></div><div><label>Período</label><div class="chips" id="periodo"></div></div></div>
+<div class="row"><div><label>Data desejada</label><input type="date" id="data"></div><div><label>Período</label><div class="chips" id="periodo"></div></div></div>
 <div class="row"><div><label>Seu nome</label><input id="nome" placeholder="Como podemos te chamar?"></div><div><label>Primeira vez?</label><div class="chips" id="primeira"></div></div></div>
 <label>O que você deseja alcançar?</label><textarea id="objetivo" rows="3" placeholder="Ex.: sobrancelhas mais definidas, mas com resultado natural"></textarea>
 <label>Resumo</label><div class="summary" id="resumo"></div><p class="note">A disponibilidade e a indicação final do procedimento são confirmadas na avaliação. Valores exibidos são os do catálogo atual; procedimentos sem valor são consultados no agendamento.</p>
@@ -47,7 +47,7 @@ localStorage.setItem('larissaDemo',JSON.stringify({sel,nome:$('nome').value,obje
 function openMsg(text){$('msg').textContent=text;$('wa').href='https://wa.me/5528999280533?text='+encodeURIComponent(text);$('dlg').showModal()}
 function curso(){openMsg('Olá, Larissa! Quero informações sobre os cursos da Larissa Marvila Academy. Pode me passar as próximas turmas, conteúdo e investimento?')}
 $('send').onclick=()=>{const p=procs[sel.proc],data=$('data').value?new Date($('data').value+'T12:00').toLocaleDateString('pt-BR'):'a combinar';
-openMsg(`Olá, Larissa! Quero agendar uma avaliação ✨\n\nProcedimento: ${p.n} (${money(p.p)})\nCidade: ${sel.cidade}\nCom: ${sel.prof}\nData preferida: ${data}\nPeríodo: ${sel.periodo}\nPrimeira vez: ${sel.primeira}${$('nome').value?'\nNome: '+$('nome').value:''}${$('objetivo').value?'\nObjetivo: '+$('objetivo').value:''}\n\nPode confirmar a disponibilidade?`)};
+openMsg(`Olá, Larissa! Quero agendar uma avaliação ✨\n\nProcedimento: ${p.n} (${money(p.p)})\nCidade: ${sel.cidade}\nCom: ${sel.prof}\nData desejada: ${data}\nPeríodo: ${sel.periodo}\nPrimeira vez: ${sel.primeira}${$('nome').value?'\nNome: '+$('nome').value:''}${$('objetivo').value?'\nObjetivo: '+$('objetivo').value:''}\n\nPode confirmar a disponibilidade?`)};
 try{const d=JSON.parse(localStorage.getItem('larissaDemo'));if(d){sel={...sel,...d.sel};$('nome').value=d.nome||'';$('objetivo').value=d.objetivo||'';$('data').value=d.data||''}}catch(e){}
 update();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
